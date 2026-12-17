@@ -2,6 +2,9 @@ name: PR-Agent
 
 on:
   workflow_dispatch:
+  push:
+    branches:
+      - tmp-ci-run
 
 permissions:
   contents: read
@@ -40,3 +43,14 @@ jobs:
           PRR_SKIP_LABEL: skip pr-agent
           PRR_SKIP_TITLE_PATTERN: '^(?:\[Auto\]|Auto)'
           config.response_language: zh-CN
+
+  digest-probe:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Pull the review image by digest
+        uses: docker://ghcr.io/infinitypacer/pr-review-runner@sha256:6ad1ce3fffd22239a9fa1526a970e9e8bee445edc6406018760ae386cc9e36f4
+        with:
+          entrypoint: /bin/sh
+          args: -c "echo image pulled by digest"
